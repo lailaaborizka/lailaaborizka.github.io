@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laila Aborizka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a product launch for a person; quiet, precise, generous white space
+   IDEA   an Apple-style product page where the product is the system Laila built, shown as real plastic bricks
+   PICTURE a WebGL tower of glossy studded bricks that drops into place, slowly turns, can be dragged, with spec callouts
+   COLOUR white / #F5F5F7 (night: black / #1C1C1E); ink #1D1D1F; bricks in Factorial's coral, orange, pink, ink, white
+   TYPE   SF Pro on Apple devices, Inter elsewhere; semibold display, tight tracking
+   LAYOUT centred title over a full-width stage; callouts right of the tower; phone: title, stage, caption */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--alt:light-dark(#F5F5F7,#0B0B0C);--card:light-dark(#ffffff,#1C1C1E);--ink:light-dark(#1D1D1F,#F5F5F7);--muted:light-dark(#6E6E73,#A1A1A6);--line:light-dark(#E5E5EA,#2C2C2E);--coral:#FF3D5A;--orange:#FF8A47;--pink:#EC94C0;--grad:linear-gradient(90deg,#EC94C0,#FF3D5A 45%,#FF8A47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.band{padding:clamp(64px,9vw,140px) max(5vw,20px)}
+.wrap{max-width:1080px;margin:0 auto}
+.c{text-align:center}
+h1,h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5.4vw,64px)}
+.sub{font-size:clamp(19px,2vw,24px);color:var(--muted);line-height:1.35;margin:16px auto 0;max-width:34ch;letter-spacing:-.01em;font-weight:500}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+a{color:inherit}
+.more{color:var(--coral);text-decoration:none;font-weight:500}
+.more:hover{text-decoration:underline}
+.rise{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.rise.pre{transform:translateY(28px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px max(5vw,20px);background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);font-size:14px}
+.nav b{font-weight:600;letter-spacing:-.01em}
+.nav nav{display:flex;gap:22px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;color:var(--muted)}
+.nav nav a:hover{color:var(--ink)}
+@media(max-width:640px){.nav nav a:not(.k){display:none}}
+.hero{padding-bottom:0;padding-top:clamp(44px,6vw,88px)}
+.hero h1{font-size:clamp(48px,8vw,96px)}
+.facts{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:16px}
+.facts span{color:var(--muted)}
+.stagewrap{position:relative;max-width:1240px;margin:0 auto;padding:0 max(3vw,12px)}
+.stage{position:relative;height:clamp(420px,64vh,680px);cursor:grab;touch-action:pan-y}
+.stage:active{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.glow{position:absolute;inset:12% 22% 8%;background:radial-gradient(50% 50% at 50% 55%,color-mix(in srgb,var(--pink) 45%,transparent),transparent 70%),radial-gradient(40% 40% at 62% 45%,color-mix(in srgb,var(--orange) 30%,transparent),transparent 70%);filter:blur(40px);opacity:.55;pointer-events:none}
+.lines{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.lines line{stroke:var(--muted);stroke-width:1;opacity:.55}
+.lines circle{fill:var(--ink)}
+.callouts{position:absolute;right:max(2vw,8px);top:0;bottom:0;width:min(300px,30%);pointer-events:none}
+.co{position:absolute;right:0;width:100%;pointer-events:auto;cursor:pointer;border:0;background:none;text-align:left;padding:6px 0 6px 14px;border-left:2px solid var(--line);transition:border-color .3s,opacity .3s;opacity:.55}
+.co.on{border-color:var(--coral);opacity:1}
+.co b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.co span{display:block;font-size:14px;color:var(--muted);line-height:1.35}
+.cap{text-align:center;min-height:3.2em;max-width:44ch;margin:6px auto 0;color:var(--muted);font-size:16px}
+.cap b{color:var(--ink);font-weight:600}
+.hint{text-align:center;font-size:13.5px;color:var(--muted);margin-top:4px}
+.nogl{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:15px}
+@media(max-width:820px){.callouts,.lines{display:none}}
+</style>
+<header class="nav"><b>Laila Aborizka</b><nav><a href="#numbers">Impact</a><a href="#idea">The idea</a><a href="#inside">Inside</a><a href="#journey">Journey</a><a class="k more" href="#contact">Contact</a></nav></header>
+
+<section class="band hero c">
+  <div class="wrap">
+    <h1>Laila Aborizka</h1>
+    <p class="sub">Founding AI Engineer. I build the layer AI agents stand on.</p>
+    <div class="facts"><span>US citizen · no sponsorship needed</span><span>Willing to relocate</span><a class="more" href="mailto:lailaaborizka@gmail.com">Email me ›</a><a class="more" href="https://linkedin.com/in/laila-aborizka">LinkedIn ›</a></div>
+  </div>
+</section>
+<div class="stagewrap">
+  <div class="stage" id="stage" aria-label="A 3D tower of bricks: tools at the base, then the context layer, the agent harness and the proposal builder on top">
+    <div class="glow"></div>
+    <svg class="lines" id="lines"></svg>
+    <div class="callouts" id="callouts"></div>
+  </div>
+  <p class="cap" id="cap"></p>
+  <p class="hint">Drag to turn. Tap a brick or a label.</p>
+</div>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:56px}
+.num{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;font-size:clamp(48px,7vw,92px);font-weight:600;letter-spacing:-.045em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nl{margin-top:10px;color:var(--muted);font-size:17px}
+@media(max-width:720px){.nums{grid-template-columns:minmax(0,1fr);gap:36px}}
+</style>
+<section class="band c" id="numbers" style="background:var(--alt)">
+  <div class="wrap rise pre">
+    <h2>Zero to real in <span class="g">three months.</span></h2>
+    <p class="sub">I was on the founding team of Factorial Sales, a new product inside Factorial. The portal we built went live with the sales teams, and they used it.</p>
+    <div class="nums">
+      <div><div class="num g" data-to="189" data-pre="0 → ">0 → 189</div><div class="nl">users across the sales teams</div></div>
+      <div><div class="num g" data-to="1.81" data-dec="2" data-pre="€" data-suf="M">€1.81M</div><div class="nl">in deals signed through the portal</div></div>
+      <div><div class="num g" data-to="652" data-suf=" ms">652 ms</div><div class="nl">p50 per deal question, p95 890 ms</div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:48px;text-align:left;align-items:start}
+.qs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:34px}
+.q{border:0;background:var(--alt);color:var(--ink);border-radius:999px;padding:10px 18px;font:inherit;font-size:15px;font-weight:500;cursor:pointer;min-height:44px;transition:background .2s,color .2s}
+.q.on{background:var(--ink);color:var(--bg)}
+.panel{background:var(--alt);border-radius:28px;padding:26px}
+.step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 0;opacity:.35;transition:opacity .4s}
+.step.on{opacity:1}
+.step i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--line)}
+.step.on i{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.step b{display:block;font-weight:600}
+.step span{color:var(--muted);font-size:15.5px}
+.code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:14.5px;color:var(--coral)}
+.prov{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.prov em{font-style:normal;font-size:13px;font-weight:500;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:0 30px 60px -45px rgba(0,0,0,.35)}
+.doc h3{margin:0 0 4px;font-size:21px;font-weight:600;letter-spacing:-.01em}
+.doc .meta{font-size:14px;color:var(--muted)}
+.sec{border-top:1px solid var(--line);padding:14px 0 4px}
+.sec .k{font-size:13px;font-weight:600;color:var(--muted)}
+.sec .v{min-height:1.5em;transition:opacity .4s}
+.sec.wait .v{opacity:.3}
+.note{font-size:13.5px;color:var(--muted);margin:14px 0 0}
+@media(max-width:820px){.demo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band c" id="idea">
+  <div class="wrap">
+    <div class="rise pre">
+      <h2>Agents never touch raw data.</h2>
+      <p class="sub" style="max-width:40ch">They ask the context layer a named question. Every answer comes back with its source, how fresh it is and when it was fetched.</p>
+    </div>
+    <div class="qs" id="qs"></div>
+    <div class="demo">
+      <div class="panel" id="lane"></div>
+      <div class="doc"><div class="meta">Proposal builder · draft</div><h3>Proposal for Acme Logistics</h3><div id="secs"></div><p class="note">Illustrative example with a made-up client. Not real deal data.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:52px;text-align:left}
+.tile{background:var(--card);border-radius:28px;padding:30px;position:relative;overflow:hidden}
+.alt .tile{background:var(--card)}
+.tile h3{margin:10px 0 8px;font-size:26px;font-weight:600;letter-spacing:-.025em;line-height:1.1}
+.tile p{margin:0;color:var(--muted)}
+.tile ul{margin:14px 0 0;padding:0;list-style:none}
+.tile li{padding:8px 0;border-top:1px solid var(--line);font-size:15.5px}
+.ic{width:46px;height:30px;position:relative;margin-top:10px}
+.ic::before{content:"";position:absolute;inset:8px 0 0;border-radius:4px;background:var(--b,var(--coral));box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+.ic::after{content:"";position:absolute;left:6px;right:6px;top:2px;height:8px;background:radial-gradient(circle at 50% 60%,var(--b,var(--coral)) 58%,transparent 62%) 0 0/17px 100% repeat-x;filter:brightness(1.08)}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s6{grid-column:span 6}
+.big{font-size:clamp(40px,5vw,64px);font-weight:600;letter-spacing:-.045em;line-height:1;margin-top:14px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{background:var(--alt);border-radius:999px;padding:6px 13px;font-size:14.5px;font-weight:500}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.s2,.s3,.s4,.s6{grid-column:span 2}.half{grid-column:span 1}}
+@media(max-width:520px){.half{grid-column:span 2}}
+</style>
+<section class="band c alt" id="inside" style="background:var(--alt)">
+  <div class="wrap">
+    <div class="rise pre"><h2>What's inside the build.</h2><p class="sub">Three layers I designed and shipped on Factorial Sales, on top of the team's live tools.</p></div>
+    <div class="bento">
+      <div class="tile s4"><div class="ic" style="--b:var(--coral)"></div><h3>Context layer</h3><p>A TypeScript service on Hono that agents query with named deal questions. It connects to HubSpot, Modjo, Hyperline, Notion and Linear, and to sales data in ClickHouse.</p><div class="chips"><span>Source on every answer</span><span>Freshness</span><span>Fetch time</span><span>Azure OpenAI embeddings</span><span>Qdrant</span></div></div>
+      <div class="tile s2"><p>End to end, uncached</p><div class="big g">890 ms</div><p style="margin-top:8px">p95 per deal question. p50 is 652 ms.</p></div>
+      <div class="tile s3"><div class="ic" style="--b:#1D1D1F"></div><h3>Agent harness</h3><ul><li>Python 3.12, FastAPI and LangGraph; agents defined in JSON configs</li><li>Results streamed over SSE</li><li>A small model routes; GPT-6 Sol, Luna or Claude writes</li><li>Langfuse traces every call and runs evals; Datadog APM</li></ul></div>
+      <div class="tile s3"><div class="ic" style="--b:var(--pink)"></div><h3>Proposal builder</h3><ul><li>The first use case on the context layer</li><li>Maps each client pain to the product that solves it</li><li>Tailored page the rep reviews before sending</li><li>Checked in headless Chromium, stored as a version that never changes</li><li>Amplitude events track who opens it, when, and which sections get the most time; the AE is notified</li></ul></div>
+      <div class="tile s6"><div class="ic" style="--b:var(--orange)"></div><h3>Underneath</h3><p>An Iceberg lake on S3, queried with Trino and modelled with dbt into bronze, silver and gold, with ClickHouse serving the gold sales tables. The portal runs on Next.js 16, React 19 and Postgres 17, built on F0, Factorial's design system, on Kubernetes with ArgoCD.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tl{margin-top:56px;text-align:left;position:relative}
+.tl::before{content:"";position:absolute;left:23px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.ev{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:6px 20px;padding:22px 0;align-items:start}
+.ev .ic{margin:0;z-index:1}
+.ev h3{margin:0;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.ev .org{color:var(--muted)}
+.ev .when{color:var(--muted);font-size:15px;white-space:nowrap;padding-top:4px}
+.ev p{margin:8px 0 0;grid-column:2/4}
+.ev .chips{grid-column:2/4;margin-top:10px}
+@media(max-width:620px){.ev{grid-template-columns:48px minmax(0,1fr)}.ev .when{grid-column:2;padding-top:0}.ev p,.ev .chips{grid-column:2}}
+</style>
+<section class="band c" id="journey">
+  <div class="wrap">
+    <div class="rise pre"><h2>Built brick by brick.</h2><p class="sub">Data pipelines, then NLP, then computer vision, then multimodal products, then agents.</p></div>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<style>
+.flip{border:0;padding:0;background:none;cursor:pointer;perspective:1000px;min-height:240px;font:inherit;text-align:left}
+.flip>div{position:relative;height:100%;min-height:240px;transition:transform .9s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.flip.on>div{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:28px;backface-visibility:hidden;padding:30px;display:flex;flex-direction:column;justify-content:space-between}
+.front{background:var(--grad);color:#fff}
+.back{background:var(--ink);color:var(--bg);transform:rotateY(180deg)}
+.face b{font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.face small{font-size:15px;opacity:.85}
+.repo{display:block;text-decoration:none;padding:12px 0;border-top:1px solid var(--line)}
+.repo b{display:block;font-weight:600;font-size:16px}
+.repo span{font-size:14.5px;color:var(--muted)}
+</style>
+<section class="band c" style="background:var(--alt)">
+  <div class="wrap">
+    <div class="rise pre"><h2>And a few more bricks.</h2></div>
+    <div class="bento">
+      <div class="tile s4"><h3>Side builds</h3><div id="repos"></div></div>
+      <button class="flip s2 tile" id="flip" style="padding:0;background:none" aria-label="Flip the fun fact card"><div><div class="face front"><small>Fun fact</small><b>Tap to flip.</b><small>From my GitHub README</small></div><div class="face back"><small>Fun fact</small><b>I can touch my nose with my tongue.</b><small>Yes, really.</small></div></div></button>
+      <div class="tile s3"><h3>Toolbox</h3><div class="chips"><span>Harness engineering</span><span>Context engineering</span><span>Model routing</span><span>Human-in-the-loop</span><span>RAG</span><span>Vision-language models</span><span>LoRA fine-tuning</span><span>Quantization</span><span>Langfuse evals</span><span>Python</span><span>TypeScript</span><span>PyTorch</span><span>Azure</span><span>AWS</span><span>Kubernetes</span></div></div>
+      <div class="tile s3"><h3>Education</h3><ul><li><b>MSc Artificial Intelligence, computer vision</b><br><span style="color:var(--muted)">UAB with UPC, UB and UPF · 2024–2025 · thesis with Proppos, 9/10</span></li><li><b>BSc Computer Engineering, with honors</b><br><span style="color:var(--muted)">Ain Shams University · 2018–2023 · thesis A+</span></li><li><span style="color:var(--muted)">English (IELTS 8.0) · Arabic · German (limited working)</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.end h2{font-size:clamp(44px,7vw,88px)}
+.btns{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:500;text-decoration:none;font-size:17px}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn.s{border:1px solid var(--ink)}
+.foot{color:var(--muted);font-size:14px;margin-top:40px}
+</style>
+<section class="band c end" id="contact">
+  <div class="wrap rise pre">
+    <h2>Let's build <span class="g">the next layer.</span></h2>
+    <p class="sub">US citizen, no sponsorship needed, ready to relocate.</p>
+    <div class="btns"><a class="btn p" href="mailto:lailaaborizka@gmail.com">Email me</a><a class="btn s" href="https://linkedin.com/in/laila-aborizka">LinkedIn</a><a class="btn s" href="https://github.com/lailaaborizka">GitHub</a></div>
+    <p class="foot">lailaaborizka@gmail.com · Barcelona</p>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+/* ---------- layers shared by 3D, callouts and caption ---------- */
+const LAYERS=[
+  {k:"proposal",t:"Proposal builder",s:"First use case",c:"Maps each client pain to the product that solves it and writes a proposal page the rep reviews. Amplitude events track who opens it, when, and which sections hold their attention, and the AE is notified."},
+  {k:"harness",t:"Agent harness",s:"LangGraph · routing · evals",c:"Agents in JSON configs, streamed over SSE. A small model routes; GPT-6 Sol, Luna or Claude writes. Langfuse traces every call."},
+  {k:"context",t:"Context layer",s:"Named questions · provenance",c:"Agents ask named deal questions. Every answer carries its source, freshness and fetch time. p50 652 ms, p95 890 ms."},
+  {k:"tools",t:"Live tools",s:"HubSpot · Modjo · Hyperline · Notion · Linear · ClickHouse",c:"The team's real systems, connected live. Deals, call insights, quotes, knowledge, product work and sales data."}
+];
+let sel="context";
+const CO=$("callouts");
+CO.innerHTML=LAYERS.map(l=>`<button class="co" data-k="${l.k}"><b>${esc(l.t)}</b><span>${esc(l.s)}</span></button>`).join("");
+const setSel=k=>{sel=k;const l=LAYERS.find(x=>x.k===k);$("cap").innerHTML=`<b>${esc(l.t)}.</b> ${esc(l.c)}`;CO.querySelectorAll(".co").forEach(b=>b.classList.toggle("on",b.dataset.k===k));};
+CO.addEventListener("click",e=>{const b=e.target.closest(".co");if(b)setSel(b.dataset.k);});
+setSel("context");
+
+/* ---------- 3D bricks ---------- */
+const stage=$("stage");let anchors={};
+function initGL(){
+  if(!window.THREE){stage.insertAdjacentHTML("beforeend",'<div class="nogl">The 3D build needs WebGL.</div>');return;}
+  let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){stage.insertAdjacentHTML("beforeend",'<div class="nogl">The 3D build needs WebGL.</div>');return;}
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.82;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  stage.querySelector(".glow").after(renderer.domElement);
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(26,1,.1,200);
+  /* soft studio environment for glossy plastic */
+  const pm=new THREE.PMREMGenerator(renderer);const env=new THREE.Scene();env.background=new THREE.Color(0xdedee4);
+  const lp=(w,h,x,y,z,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(i,i,i),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m);};
+  lp(20,6,0,14,0,6);lp(8,12,14,4,6,3);lp(8,12,-14,4,-4,2);lp(30,30,0,-14,0,.4);
+  scene.environment=pm.fromScene(env,.03).texture;
+  scene.add(new THREE.HemisphereLight(0xffffff,0xf3e6ea,.35));
+  const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(8,16,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;const sc=sun.shadow.camera;sc.left=-10;sc.right=10;sc.top=10;sc.bottom=-10;sc.near=1;sc.far=50;scene.add(sun);
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.ShadowMaterial({opacity:.14}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+
+  const col=h=>new THREE.Color(h).convertSRGBToLinear();
+  const mat=h=>new THREE.MeshPhysicalMaterial({color:col(h),roughness:.32,metalness:0,clearcoat:.65,clearcoatRoughness:.2,envMapIntensity:.45});
+  const P=1,H=1.2,SR=.3,SH=.2;
+  const rr=(w,d,r)=>{const s=new THREE.Shape();const x=-w/2,y=-d/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+d-r);s.quadraticCurveTo(x+w,y+d,x+w-r,y+d);s.lineTo(x+r,y+d);s.quadraticCurveTo(x,y+d,x,y+d-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s;};
+  const geoCache={};
+  const bodyGeo=(w,d,h)=>{const key=w+"x"+d+"x"+h;if(geoCache[key])return geoCache[key];const g=new THREE.ExtrudeGeometry(rr(w*P-.08,d*P-.08,.06),{depth:h-.08,bevelEnabled:true,bevelThickness:.04,bevelSize:.04,bevelSegments:3,curveSegments:6});g.rotateX(-Math.PI/2);g.translate(0,.04,0);return geoCache[key]=g;};
+  const studGeo=new THREE.CylinderGeometry(SR,SR,SH,28);studGeo.translate(0,SH/2,0);
+  const brick=(w,d,h,m,ghost)=>{const g=new THREE.Group();const b=new THREE.Mesh(bodyGeo(w,d,h),m);b.castShadow=!ghost;b.receiveShadow=true;g.add(b);for(let i=0;i<w;i++)for(let j=0;j<d;j++){const s=new THREE.Mesh(studGeo,m);s.position.set((i-(w-1)/2)*P,h,(j-(d-1)/2)*P);s.castShadow=!ghost;g.add(s);}return g;};
+
+  const root=new THREE.Group();scene.add(root);
+  const M={white:mat("#FFFFFF"),ink:mat("#1D1D1F"),coral:mat("#FF3D5A"),pink:mat("#EC94C0"),orange:mat("#FF8A47"),plate:mat("#E4E4EA")};
+  const ghostM=new THREE.MeshPhysicalMaterial({color:col("#FFFFFF"),roughness:.1,transmission:.0,transparent:true,opacity:.4,depthWrite:false});
+  const parts=[];
+  const add=(grp,x,y,z,k,delay)=>{grp.position.set(x,y,z);grp.userData={k,y,delay};grp.traverse(o=>o.userData.k=k);root.add(grp);parts.push(grp);};
+  /* base plate 8 x 6 */
+  const plate=brick(8,6,.32,M.plate);add(plate,0,0,0,"tools",0);
+  /* tools: six 2x2 bricks, 3 across x 2 deep, on a 6x4 footprint */
+  const tc=[M.white,M.orange,M.white,M.white,M.white,M.orange];
+  [[-2,-1],[0,-1],[2,-1],[-2,1],[0,1],[2,1]].forEach((p,i)=>add(brick(2,2,H,tc[i]),p[0],.32+.2,p[1],"tools",.15+i*.09));
+  const y1=.32+.2+H+SH;
+  add(brick(6,4,H,M.coral),0,y1,0,"context",.85);
+  const y2=y1+H+SH;
+  add(brick(4,4,H,M.ink),-1,y2,0,"harness",1.2);
+  const y3=y2+H+SH;
+  add(brick(2,4,H,M.pink),-2,y3,0,"proposal",1.55);
+  add(brick(2,4,H,ghostM,true),0,y3,0,"ghost",1.85);
+  anchors={tools:new THREE.Vector3(3,.32+.2+H*.5,0),context:new THREE.Vector3(3,y1+H*.5,0),harness:new THREE.Vector3(1,y2+H*.5,0),proposal:new THREE.Vector3(-1,y3+H*.5,0)};
+  root.position.y=-0.1;
+
+  /* rising answer sparks */
+  const sparkM=new THREE.MeshBasicMaterial({color:0xffffff});const sparks=[];
+  for(let i=0;i<7;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.07,12,12),sparkM);s.userData={x:(i%3-1)*2.6+.3,z:(i%2?1.6:-1.6),o:i/7};root.add(s);sparks.push(s);}
+
+  /* sizing */
+  const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;const narrow=w<820;const dist=narrow?30:26;cam.position.set(dist*.62,dist*.5,dist*.78);cam.lookAt(narrow?0:1.6,y2*.55,0);cam.updateProjectionMatrix();};
+  const ro=new ResizeObserver(fit);ro.observe(stage);fit();
+
+  /* interaction: drag to turn, tap to select */
+  let yaw=-.35,vel=0,drag=false,lx=0,moved=0,last=performance.now();const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
+  stage.addEventListener("pointerdown",e=>{if(e.target.closest(".co"))return;drag=true;lx=e.clientX;moved=0;stage.setPointerCapture(e.pointerId);});
+  stage.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(dx);yaw+=dx*.008;vel=dx*.008;});
+  stage.addEventListener("pointerup",e=>{if(!drag)return;drag=false;if(moved<6){const r=renderer.domElement.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ptr,cam);const hit=ray.intersectObjects(root.children,true).find(h=>h.object.userData.k&&h.object.userData.k!=="ghost");if(hit)setSel(hit.object.userData.k);}});
+
+  /* callout leader lines */
+  const L=$("lines");const tmp=new THREE.Vector3();
+  const drawLines=()=>{if(getComputedStyle(L).display==="none")return;const sr=stage.getBoundingClientRect();const n=LAYERS.length;const top=sr.height*.16,gap=(sr.height*.66)/(n-1);let out="";
+    LAYERS.forEach((l,i)=>{const b=CO.children[i];const yy=top+gap*i;b.style.top=(yy-24)+"px";tmp.copy(anchors[l.k]);root.localToWorld(tmp);tmp.project(cam);const px=(tmp.x+1)/2*sr.width,py=(1-tmp.y)/2*sr.height;const bx=b.getBoundingClientRect().left-sr.left-6;out+=`<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${yy.toFixed(1)}" style="${l.k===sel?"stroke:var(--coral);opacity:1":""}"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.5"/>`;});
+    L.innerHTML=out;};
+  const max2=(a,b)=>a>b?a:b;
+
+  /* animation */
+  const t0=performance.now();let visible=true;
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting;},{threshold:0}).observe(stage);
+  const ease=k=>{const c=1.7;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2);};
+  const frame=now=>{requestAnimationFrame(frame);if(!visible)return;const t=(now-t0)/1000,dt=Math.min(.05,(now-last)/1000);last=now;
+    if(!drag&&!RM){vel*=.94;yaw+=vel+dt*.12;}
+    root.rotation.y=yaw;
+    parts.forEach(p=>{const u=p.userData;let k=RM?1:Math.min(1,Math.max(0,(t-u.delay)/.75));const lift=(u.k===sel&&u.k!=="tools")?.35:0;p.position.y=u.y+(1-ease(k))*9+lift*(k>=1?1:0);p.visible=k>0;});
+    sparks.forEach(s=>{const u=s.userData;const f=((t*.28+u.o)%1);s.position.set(u.x,.5+f*(y3+1.8),u.z);s.scale.setScalar(Math.sin(f*Math.PI)*1.2+.01);s.visible=!RM&&t>2.4;});
+    renderer.render(scene,cam);drawLines();};
+  requestAnimationFrame(frame);
+}
+initGL();
+
+/* ---------- numbers ---------- */
+const nums=[...document.querySelectorAll(".num[data-to]")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,to=+el.dataset.to,dec=+(el.dataset.dec||0),pre=el.dataset.pre||"",suf=el.dataset.suf||"";if(RM)return;const s=performance.now();const f=n=>{const k=Math.min(1,(n-s)/1600);el.textContent=pre+(to*(1-Math.pow(1-k,3))).toFixed(dec)+suf;if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);}),{threshold:.5});
+nums.forEach(n=>io.observe(n));
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove("pre");rio.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll(".rise").forEach(r=>rio.observe(r));
+
+/* ---------- demo ---------- */
+const QS=[
+  {q:"What pains did the client raise?",key:"client_pains",src:"Modjo · sales call",fresh:"Call from 2 days ago",a:"Payroll run by hand in 3 countries; time off tracked in spreadsheets.",sec:"Your challenges",fill:"Payroll in 3 countries → Factorial Payroll. Spreadsheet time off → Time Off."},
+  {q:"What do they use today?",key:"current_tools",src:"HubSpot · deal record",fresh:"Updated yesterday",a:"Spreadsheets plus a local payroll provider.",sec:"What changes for you",fill:"One HR and payroll platform replaces the spreadsheets and the local provider."},
+  {q:"What did we quote?",key:"quote_and_plans",src:"Hyperline · quote",fresh:"Quote v3, this week",a:"Business plan, 120 seats, billed annually.",sec:"Your plan",fill:"Business plan · 120 seats · annual billing, exactly as quoted."},
+  {q:"Which similar deals did we win?",key:"similar_won_deals",src:"ClickHouse · won deals",fresh:"Gold table, refreshed today",a:"3 won deals: 100–150 employees, same market, same pains.",sec:"Teams like yours",fill:"Three companies your size in your market chose Factorial for the same reasons."}
+];
+let qi=0,st=0,auto=!RM,timers=[];const filled=new Set(RM?[0,1,2,3]:[]);
+$("qs").innerHTML=QS.map((x,i)=>`<button class="q" data-i="${i}">${esc(x.q)}</button>`).join("");
+const render=()=>{const q=QS[qi];
+  $("qs").querySelectorAll(".q").forEach(b=>b.classList.toggle("on",+b.dataset.i===qi));
+  const S=(n,t,body)=>`<div class="step${st>=n?" on":""}"><i>${n}</i><div><b>${t}</b>${body}</div></div>`;
+  $("lane").innerHTML=S(1,"The agent asks",`<span>Named question <span class="code">${esc(q.key)}</span> for deal #4821</span>`)+S(2,"The context layer routes it",`<span>Straight to ${esc(q.src.split(" · ")[0])}. No raw queries from the agent.</span>`)+S(3,"The answer comes back with provenance",`<span>${esc(q.a)}</span><div class="prov"><em>${esc(q.src)}</em><em>${esc(q.fresh)}</em><em>Fetched 0.65 s ago</em></div>`)+S(4,"The proposal builder writes it in",`<span>Into the section “${esc(q.sec)}”.</span>`);
+  $("secs").innerHTML=QS.map((x,i)=>{const full=filled.has(i)||(i===qi&&st>=4);return `<div class="sec${full?"":" wait"}"><div class="k">${esc(x.sec)}</div><div class="v">${full?esc(x.fill):"Waiting for "+esc(x.key)}</div></div>`;}).join("");};
+const play=()=>{timers.forEach(clearTimeout);timers=[];if(RM){st=4;render();return;}st=0;render();[1,2,3,4].forEach(n=>timers.push(setTimeout(()=>{st=n;render();},n*1000)));timers.push(setTimeout(()=>{filled.add(qi);if(auto){qi=(qi+1)%QS.length;play();}else render();},5800));};
+$("qs").addEventListener("click",e=>{const b=e.target.closest(".q");if(!b)return;auto=false;qi=+b.dataset.i;play();});
+let started=false;new IntersectionObserver(([e])=>{if(e.isIntersecting&&!started){started=true;play();}},{threshold:.2}).observe($("idea"));
+render();
+
+/* ---------- journey ---------- */
+const TL=[
+  ["#FFFFFF","Data Engineering Intern","Dell Technologies, Cairo","10/2022 – 08/2023","Data pipelines during my final BSc year.",[]],
+  ["#FF8A47","Machine Learning Engineer","Dell Technologies, Cairo","09/2023 – 05/2024","NLP over 1M+ R&D documents, earnings-call sentiment, forecasting that lifted event prediction by 15%.",[]],
+  ["#EC94C0","MSc in AI, computer vision","UAB, Barcelona","2024 – 2025","Thesis with Proppos on self-supervised food recognition, graded 9/10.",[]],
+  ["#FF3D5A","Machine Learning Engineer","Proppos, Barcelona","06/2025 – 09/2026","AI-generated analytics dashboards for canteen clients. Food recognition at ~90% accuracy for thousands of daily users. Multilingual menus on Qwen-based VLMs.",["Roche","Nestlé","Mango"]],
+  ["#1D1D1F","AI Engineer, founding team","Factorial Sales, Barcelona","09/2026 – now","Context layer, agent harness and the proposal builder. 0 → 189 users and €1.81M in deals signed in 3 months.",[]]
+];
+$("tl").innerHTML=TL.map(x=>`<div class="ev"><div class="ic" style="--b:${x[0]};${x[0]==="#FFFFFF"?"filter:drop-shadow(0 0 1px #999)":""}"></div><div><h3>${esc(x[1])}</h3><div class="org">${esc(x[2])}</div></div><div class="when">${esc(x[3])}</div><p>${esc(x[4])}</p>${x[5].length?`<div class="chips">${x[5].map(c=>`<span>${esc(c)}</span>`).join("")}</div>`:""}</div>`).join("");
+
+/* ---------- side builds + flip ---------- */
+const REPOS=[["AI-Trading-Platform","BSc thesis: Twitter sentiment for stock prediction, A+"],["Simple-Perception-Stack-for-Self-Driving-Cars","Perception for self-driving cars"],["Image-Retrieval-System-Computer-Vision","MSc team project on image retrieval"],["Income-Prediction-U.S.-Census-Data-Modeling","Classic ML on US census data"],["Coronavirus-Recovery-Prediction","Recovery prediction model"]];
+$("repos").innerHTML=REPOS.map(r=>`<a class="repo" href="https://github.com/lailaaborizka/${esc(r[0])}"><b>${esc(r[0].replace(/-/g," "))} ›</b><span>${esc(r[1])}</span></a>`).join("");
+$("flip").addEventListener("click",()=>$("flip").classList.toggle("on"));
+}
+</script>
+</body>
+</html>
